@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+    <plugin
+            id="com.jhappy.loveanyJ"
+            url="{{PLUGIN_ZIP_URL}}"
+            version="{{PLUGIN_VERSION}}">
+        <name>loveanyJ</name>
+        <description><![CDATA[
+      Custom plugin distribution for loveanyJ ({{BRANCH_NAME}}).
+    ]]></description>
+        <change-notes><![CDATA[
+      <ul>
+        <li>Built from {{BRANCH_NAME}}</li>
+      </ul>
+    ]]></change-notes>
+    </plugin>
+</plugins>

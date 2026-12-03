@@ -28,7 +28,7 @@ jobs:
       - name: Build plugin and verify
         run: |
           chmod +x gradlew
-          ./gradlew buildPlugin verifyPlugin
+          ./gradlew clean buildPlugin verifyPlugin
 
       - name: Prepare staging directory
         run: |
@@ -61,6 +61,27 @@ jobs:
           sed -i "s|{{HOME_URL}}|${HOME_URL//|/\\|}|g" "$TARGET_PATH"
           sed -i "s|{{DOWNLOADS_URL}}|${DOWNLOADS_URL//|/\\|}|g" "$TARGET_PATH"
           sed -i "s|{{PLUGIN_ZIP_NAME}}|${PLUGIN_ZIP_NAME//|/\\|}|g" "$TARGET_PATH"
+
+      - name: Generate updatePlugins.xml
+        run: |
+          BRANCH_NAME="${{ github.ref_name }}"
+          BRANCH_STAGING_DIR="${{ env.STAGING_DIR }}/${BRANCH_NAME}"
+          PLUGIN_ZIP_NAME=$(basename "$(ls build/distributions/*.zip | head -n 1)")
+
+          PLUGIN_VERSION="${PLUGIN_ZIP_NAME%.zip}"
+          PLUGIN_VERSION="${PLUGIN_VERSION##*-}"
+
+          REPO_NAME=$(echo "${{ github.repository }}" | cut -d'/' -f2)
+          HOME_URL="https://${{ github.repository_owner }}.github.io/${REPO_NAME}/${BRANCH_NAME}/"
+          PLUGIN_ZIP_URL="${HOME_URL}downloads/${PLUGIN_ZIP_NAME}"
+
+          TEMPLATE_PATH=".github/workflows/templates/updatePlugins.xml"
+          TARGET_PATH="${BRANCH_STAGING_DIR}/updatePlugins.xml"
+
+          cp "$TEMPLATE_PATH" "$TARGET_PATH"
+          sed -i "s|{{PLUGIN_ZIP_URL}}|${PLUGIN_ZIP_URL//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{PLUGIN_VERSION}}|${PLUGIN_VERSION//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{BRANCH_NAME}}|${BRANCH_NAME//|/\\|}|g" "$TARGET_PATH"
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4

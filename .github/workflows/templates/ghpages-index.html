@@ -60,11 +60,23 @@
     ZIP: <a href="{{DOWNLOADS_URL}}{{PLUGIN_ZIP_NAME}}">{{PLUGIN_ZIP_NAME}}</a>
   </p>
   <p>
+    プラグインリポジトリ（updatePlugins.xml）: <a href="{{HOME_URL}}updatePlugins.xml">{{HOME_URL}}updatePlugins.xml</a>
+  </p>
+  <p>
     ダウンロード一覧: <a href="{{DOWNLOADS_URL}}">{{DOWNLOADS_URL}}</a>
   </p>
 </div>
 
-<h2>IntelliJ IDEA へのインストール手順</h2>
+<h2>カスタムリポジトリ（updatePlugins.xml）からのインストール手順</h2>
+<ol>
+  <li>上の <code>updatePlugins.xml</code> の URL（<code>{{HOME_URL}}updatePlugins.xml</code>）をコピーします。</li>
+  <li>IntelliJ IDEA の <strong>Settings / Preferences &gt; Plugins</strong> を開きます。</li>
+  <li>歯車アイコン（⚙）から <strong>Manage Plugin Repositories...</strong> を選択します。</li>
+  <li><strong>+</strong> をクリックしてコピーした URL を追加し、<strong>OK</strong> を押します。</li>
+  <li>プラグイン一覧で対象プラグインを検索して <strong>Install</strong> を選択し、必要に応じて IDE を再起動します。</li>
+</ol>
+
+<h2>ZIP ファイルからの手動インストール手順</h2>
 <ol>
   <li>上のリンクから <code>{{PLUGIN_ZIP_NAME}}</code> をダウンロードします。</li>
   <li>IntelliJ IDEA の <strong>Settings / Preferences &gt; Plugins</strong> を開きます。</li>
