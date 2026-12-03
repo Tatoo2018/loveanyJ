@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{REPO_NAME}} ({{BRANCH_NAME}}) - Plugin Downloads</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+      line-height: 1.6;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1f2328;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .meta {
+      color: #57606a;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      background: #f6f8fa;
+    }
+    a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: #eff1f3;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    ol {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+<h1>{{REPO_NAME}}</h1>
+<div class="meta">
+  Branch: <code>{{BRANCH_NAME}}</code> |
+  Repository: <a href="{{REPO_URL}}">{{REPO_URL}}</a>
+</div>
+
+<div class="card">
+  <h2>プラグイン配布ファイル</h2>
+  <p>
+    ZIP: <a href="{{DOWNLOADS_URL}}{{PLUGIN_ZIP_NAME}}">{{PLUGIN_ZIP_NAME}}</a>
+  </p>
+  <p>
+    ダウンロード一覧: <a href="{{DOWNLOADS_URL}}">{{DOWNLOADS_URL}}</a>
+  </p>
+</div>
+
+<h2>IntelliJ IDEA へのインストール手順</h2>
+<ol>
+  <li>上のリンクから <code>{{PLUGIN_ZIP_NAME}}</code> をダウンロードします。</li>
+  <li>IntelliJ IDEA の <strong>Settings / Preferences &gt; Plugins</strong> を開きます。</li>
+  <li>歯車アイコン（⚙）から <strong>Install Plugin from Disk...</strong> を選択し、ダウンロードした ZIP を指定します。</li>
+  <li>プロンプトに従って IDE を再起動すると有効になります。</li>
+</ol>
+</body>
+</html>

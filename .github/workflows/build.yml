@@ -1,0 +1,96 @@
+name: Deploy Javadoc and Artifacts to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: write
+
+env:
+  STAGING_DIR: site-staging
+  CORE_JAR_NAME: logviewer-core-0.0.1-SNAPSHOT.jar
+  SERVLET_WAR_NAME: logviewer-servlet-0.0.1-SNAPSHOT.war
+  LAUNCHER_JAR_NAME: logviewer-testluncher-0.0.1-SNAPSHOT-all.jar
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build artifacts and generate Javadoc
+        run: |
+          chmod +x gradlew
+          ./gradlew :logviewer-core:jar :logviewer-core:javadoc \
+                    :logviewer-servlet:war \
+                    :logviewer-testluncher:jar
+
+      - name: Prepare staging directory
+        run: |
+          BRANCH_NAME="${{ github.ref_name }}"
+          BRANCH_STAGING_DIR="${{ env.STAGING_DIR }}/${BRANCH_NAME}"
+          CORE_JAR="${{ env.CORE_JAR_NAME }}"
+          SERVLET_WAR="${{ env.SERVLET_WAR_NAME }}"
+          LAUNCHER_JAR="${{ env.LAUNCHER_JAR_NAME }}"
+
+          rm -rf "${{ env.STAGING_DIR }}"
+          mkdir -p "${BRANCH_STAGING_DIR}/javadoc"
+          mkdir -p "${BRANCH_STAGING_DIR}/downloads"
+
+          cp -r logviewer-core/build/docs/javadoc/. "${BRANCH_STAGING_DIR}/javadoc/"
+
+          cp "logviewer-core/build/libs/${CORE_JAR}" "${BRANCH_STAGING_DIR}/downloads/"
+          cp "logviewer-servlet/build/libs/${SERVLET_WAR}" "${BRANCH_STAGING_DIR}/downloads/"
+          cp "logviewer-testluncher/build/libs/${LAUNCHER_JAR}" "${BRANCH_STAGING_DIR}/downloads/"
+
+          touch "${BRANCH_STAGING_DIR}/.nojekyll"
+
+      - name: Create Info HTML for Browser Access
+        run: |
+          BRANCH_NAME="${{ github.ref_name }}"
+          BRANCH_STAGING_DIR="${{ env.STAGING_DIR }}/${BRANCH_NAME}"
+          CORE_JAR="${{ env.CORE_JAR_NAME }}"
+          SERVLET_WAR="${{ env.SERVLET_WAR_NAME }}"
+          LAUNCHER_JAR="${{ env.LAUNCHER_JAR_NAME }}"
+
+          REPO_NAME=$(echo "${{ github.repository }}" | cut -d'/' -f2)
+          REPO_URL="${{ github.server_url }}/${{ github.repository }}"
+          HOME_URL="https://${{ github.repository_owner }}.github.io/${REPO_NAME}/${BRANCH_NAME}/"
+          JAVADOC_URL="${HOME_URL}javadoc/"
+          DOWNLOADS_URL="${HOME_URL}downloads/"
+          TEMPLATE_PATH=".github/workflows/templates/ghpages-index.html"
+          TARGET_PATH="${BRANCH_STAGING_DIR}/index.html"
+
+          cp "$TEMPLATE_PATH" "$TARGET_PATH"
+          sed -i "s|{{BRANCH_NAME}}|${BRANCH_NAME//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{REPO_NAME}}|${REPO_NAME//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{REPO_URL}}|${REPO_URL//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{HOME_URL}}|${HOME_URL//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{JAVADOC_URL}}|${JAVADOC_URL//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{DOWNLOADS_URL}}|${DOWNLOADS_URL//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{CORE_JAR_NAME}}|${CORE_JAR//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{SERVLET_WAR_NAME}}|${SERVLET_WAR//|/\\|}|g" "$TARGET_PATH"
+          sed -i "s|{{LAUNCHER_JAR_NAME}}|${LAUNCHER_JAR//|/\\|}|g" "$TARGET_PATH"
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: ${{ env.STAGING_DIR }}/${{ github.ref_name }}
+          branch: gh-pages
+          target-folder: ${{ github.ref_name }}
+          clean: true
+          clean-exclude: |
+            index.html
+            main
+            develop
+          single-commit: true
