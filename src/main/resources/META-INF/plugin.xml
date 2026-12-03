@@ -1,0 +1,35 @@
+<idea-plugin>
+    <id>com.jhappy.loveanyJ</id>
+    <name>LoveanyJ</name>
+    <vendor>JHappy</vendor>
+
+
+
+    <!-- 必須・関連プラグインの依存宣言 -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <depends>com.intellij.modules.xml</depends>
+    <depends>com.intellij.properties</depends>
+
+    <resource-bundle>messages.LoveanyJBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- ① 入力補完の入り口 -->
+        <completion.contributor
+                language="JAVA"
+                implementationClass="com.jhappy.loveanyJ.completion.LoveanyJCompletionContributor"/>
+
+        <!-- ② ハイパーリンク（Ctrl/Cmd+クリックジャンプ）の入り口 -->
+        <psi.referenceContributor
+                language="JAVA"
+                implementation="com.jhappy.loveanyJ.reference.LoveanyJReferenceContributor"/>
+
+        <projectConfigurable
+                parentId="tools"
+                instance="com.jhappy.loveanyJ.settings.LoveanyJConfigurable"
+                id="com.jhappy.loveanyJ.settings.LoveanyJConfigurable"
+                key="settings.display.name"/>
+    </extensions>
+
+</idea-plugin>

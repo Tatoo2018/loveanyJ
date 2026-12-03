@@ -1,0 +1,7 @@
+.gradle
+.idea
+.intellijPlatform
+.run
+.kotlin
+.DS_Store
+build
