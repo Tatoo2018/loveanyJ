@@ -2,14 +2,19 @@
     <id>com.jhappy.loveanyJ</id>
     <name>LoveanyJ</name>
     <vendor>JHappy</vendor>
+    <description><![CDATA[
+    Provides code completion and navigation (jump to declaration) for configuration files
+    such as XML (via XPath) and .properties files.
+  ]]></description>
 
 
 
     <!-- 必須・関連プラグインの依存宣言 -->
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.java</depends>
-    <depends>com.intellij.modules.xml</depends>
+    <depends>com.intellij.xml</depends>
     <depends>com.intellij.properties</depends>
+
 
     <resource-bundle>messages.LoveanyJBundle</resource-bundle>
 

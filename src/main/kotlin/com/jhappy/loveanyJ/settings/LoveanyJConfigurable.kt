@@ -19,6 +19,7 @@ import java.awt.Font
 import java.util.regex.PatternSyntaxException
 import javax.swing.Icon
 import javax.swing.JComponent
+import javax.swing.JList
 import javax.swing.JPanel
 import javax.swing.ListSelectionModel
 import javax.swing.table.DefaultTableModel
@@ -53,12 +54,21 @@ class LoveanyJConfigurable(private val project: Project) : Configurable {
     private val propMatchModeComboBox = createMatchModeComboBox()
 
     private val propertySearchTargetComboBox = ComboBox(PropertySearchTarget.entries.toTypedArray()).apply {
-        renderer = SimpleListCellRenderer.create("") { target ->
-            when (target) {
-                PropertySearchTarget.KEY -> LoveanyJBundle.message("search.target.key")
-                PropertySearchTarget.VALUE -> LoveanyJBundle.message("search.target.value")
-                PropertySearchTarget.BOTH -> LoveanyJBundle.message("search.target.both")
-                else -> target.label
+        renderer = object : SimpleListCellRenderer<PropertySearchTarget>() {
+            override fun customize(
+                list: JList<out PropertySearchTarget>,
+                value: PropertySearchTarget?,
+                index: Int,
+                selected: Boolean,
+                hasFocus: Boolean
+            ) {
+                text = when (value) {
+                    null -> ""
+                    PropertySearchTarget.KEY -> LoveanyJBundle.message("search.target.key")
+                    PropertySearchTarget.VALUE -> LoveanyJBundle.message("search.target.value")
+                    PropertySearchTarget.BOTH -> LoveanyJBundle.message("search.target.both")
+                    else -> value.label
+                }
             }
         }
     }
@@ -236,11 +246,20 @@ class LoveanyJConfigurable(private val project: Project) : Configurable {
 
     private fun createMatchModeComboBox(): ComboBox<CompletionMatchMode> =
         ComboBox(CompletionMatchMode.entries.toTypedArray()).apply {
-            renderer = SimpleListCellRenderer.create("") { mode ->
-                when (mode) {
-                    CompletionMatchMode.PREFIX -> LoveanyJBundle.message("match.mode.prefix")
-                    CompletionMatchMode.CONTAINS -> LoveanyJBundle.message("match.mode.contains")
-                    else -> mode.label
+            renderer = object : SimpleListCellRenderer<CompletionMatchMode>() {
+                override fun customize(
+                    list: JList<out CompletionMatchMode>,
+                    value: CompletionMatchMode?,
+                    index: Int,
+                    selected: Boolean,
+                    hasFocus: Boolean
+                ) {
+                    text = when (value) {
+                        null -> ""
+                        CompletionMatchMode.PREFIX -> LoveanyJBundle.message("match.mode.prefix")
+                        CompletionMatchMode.CONTAINS -> LoveanyJBundle.message("match.mode.contains")
+                        else -> value.label
+                    }
                 }
             }
         }
