@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+    <plugin
+            id="com.jhappy.loveanyJ"
+            url="https://Tatoo2018.github.io/loveanyJ/main/downloads/loveanyJ-0.0.1-SNAPSHOT.zip"
+            version="0.0.1-SNAPSHOT">
+        <name>loveanyJ</name>
+        <vendor url="https://github.com/Tatoo2018/loveanyJ">JHappy</vendor>
+        <idea-version since-build="263"/>
+        <description><![CDATA[
+      <p><strong>loveanyJ (main)</strong></p>
+      <p>
+        An IntelliJ Platform plugin that provides code completion and go-to-declaration navigation from string literals to project configuration files (XML / .properties).<br>
+        <em>Note: This plugin is currently in beta under active development. Features and specifications are subject to change.</em>
+      </p>
+      <p>
+        コード中の文字列リテラルから、プロジェクト内の設定ファイル（XML / .properties）を対象としたコード補完と定義元ナビゲーションを提供する IntelliJ Platform プラグインです。<br>
+        <em>※本プラグインは現在開発中のベータ版です。機能や仕様は予告なく変更される場合があります。</em>
+      </p>
+      <p>
+        一款 IntelliJ Platform 插件，可基于代码中的字符串字面量，针对项目内的配置文件（XML / .properties）提供代码补全和定义跳转导航功能。<br>
+        <em>注：本插件目前为正在开发中的测试版（Beta），功能和规格可能会发生变更。</em>
+      </p>
+    ]]></description>
+        <change-notes><![CDATA[
+      <ul>
+        <li>Built from main</li>
+      </ul>
+    ]]></change-notes>
+    </plugin>
+</plugins>

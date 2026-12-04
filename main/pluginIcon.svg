@@ -1,0 +1,12 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="1" width="14" height="14" rx="3.2" fill="url(#jh_tab_badge_grad)" />
+    <path d="M5.6 4H7.2V9.8C7.2 11.1 6.2 12 4.9 12H3.6V10.4H4.7C5.2 10.4 5.6 10 5.6 9.5V4Z" fill="#FFFFFF" />
+    <path d="M8.6 4H10.2V7.2H11.4V4H13V12H11.4V8.8H10.2V12H8.6V4Z" fill="#FFFFFF" />
+    <defs>
+        <linearGradient id="jh_tab_badge_grad" x1="1" y1="1" x2="15" y2="15" gradientUnits="userSpaceOnUse">
+            <stop offset="0.15" stop-color="#4ADE80" />
+            <stop offset="0.55" stop-color="#10B981" />
+            <stop offset="0.95" stop-color="#047857" />
+        </linearGradient>
+    </defs>
+</svg>
