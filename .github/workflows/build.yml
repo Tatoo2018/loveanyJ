@@ -39,6 +39,7 @@ jobs:
           mkdir -p "${BRANCH_STAGING_DIR}/downloads"
 
           cp build/distributions/*.zip "${BRANCH_STAGING_DIR}/downloads/"
+          cp src/main/resources/META-INF/pluginIcon.svg "${BRANCH_STAGING_DIR}/pluginIcon.svg"
           touch "${BRANCH_STAGING_DIR}/.nojekyll"
 
       - name: Create Info HTML for Browser Access
